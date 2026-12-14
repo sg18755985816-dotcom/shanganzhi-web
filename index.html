@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>上岸志 · 网页版刷题</title>
+<meta name="description" content="上岸志网页版：国考/省考行测专项训练、历年套卷、系统架构师、艾宾浩斯错题本。">
+<meta name="theme-color" content="#1B425E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="上岸志">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="boot" class="boot"><div class="spinner"></div><p>正在连接题库…</p></div>
+
+<div id="lock" class="lock hidden">
+  <div class="lock-card card">
+    <div class="lock-icon">🔒</div>
+    <h1>上岸志 · 题库已加密</h1>
+    <p class="muted">服务器开启了访问口令，请输入口令解锁</p>
+    <form id="lock-form">
+      <input id="lock-password" type="password" autocomplete="current-password" placeholder="请输入访问口令">
+      <p id="lock-error" class="error-text hidden"></p>
+      <button class="btn primary block" type="submit">解锁进入</button>
+    </form>
+    <button id="lock-settings" class="link-btn" type="button">修改服务器地址</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">岸</span><div><strong id="page-title">专项训练</strong><small id="page-subtitle">上岸志 · 网页版</small></div></div>
+    <button id="settings-btn" class="icon-btn" aria-label="设置">⚙️</button>
+  </header>
+  <main id="main"></main>
+  <nav class="tabbar" id="tabbar">
+    <button data-tab="special" class="active"><span>▦</span>专项训练</button>
+    <button data-tab="papers"><span>▤</span>套卷</button>
+    <button data-tab="architect"><span>⬢</span>架构师</button>
+    <button data-tab="mistakes"><span>↺</span>错题本<em id="due-badge" class="badge hidden"></em></button>
+  </nav>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" class="toast hidden"></div>
+<div id="zoom" class="zoom hidden"><button id="zoom-close" aria-label="关闭">✕</button><img id="zoom-img" alt="题目图片放大"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
